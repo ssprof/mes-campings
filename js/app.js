@@ -49,7 +49,10 @@ function saveLocalState() {
 function getAllCampings() {
   const map = new Map();
   baseData.forEach((c) => map.set(c.id, c));
-  Object.values(localOverrides).forEach((c) => map.set(c.id, c));
+  Object.values(localOverrides).forEach((o) => {
+    const base = map.get(o.id) || {};
+    map.set(o.id, { ...base, ...o });
+  });
   deletedIds.forEach((id) => map.delete(id));
   return Array.from(map.values());
 }
