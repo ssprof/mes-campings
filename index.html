@@ -4,16 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mes Campings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<div class="bg-decor" aria-hidden="true"></div>
+
 <header class="app-header">
-  <h1>🏕️ Mes Campings</h1>
-  <div class="header-actions">
-    <button id="btn-ranking" class="btn btn-secondary">Classer mes campings</button>
-    <button id="btn-add" class="btn btn-primary">+ Ajouter un camping</button>
+  <div class="app-header-inner">
+    <div class="brand">
+      <span class="brand-icon">🏕️</span>
+      <div>
+        <h1>Mes Campings</h1>
+        <p class="tagline">Le carnet de bord de tes aventures en plein air</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btn-ranking" class="btn btn-secondary">🏆 Classer mes campings</button>
+      <button id="btn-add" class="btn btn-primary">✦ Ajouter un camping</button>
+    </div>
   </div>
+  <svg class="header-wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,32 C240,60 480,0 720,16 C960,32 1200,60 1440,24 L1440,60 L0,60 Z"></path></svg>
 </header>
 
 <div class="toolbar">
@@ -33,10 +47,11 @@
 
 <main id="grid" class="grid"></main>
 
-<p id="empty-state" class="empty-state" hidden>
-  Aucun camping enregistré pour l'instant. Clique sur « + Ajouter un camping » ou demande à Claude
-  de rechercher un camping pour toi !
-</p>
+<div id="empty-state" class="empty-state" hidden>
+  <div class="empty-icon">⛺</div>
+  <p>Aucun camping enregistré pour l'instant.<br>Clique sur « ✦ Ajouter un camping » ou demande à Claude
+  de rechercher un camping pour toi !</p>
+</div>
 
 <!-- Vue détail -->
 <div id="modal-detail" class="modal" hidden>
