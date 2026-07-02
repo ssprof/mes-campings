@@ -208,6 +208,7 @@ body {
 .card-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
 .card-body h3 { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: 1.1rem; }
 .card-meta { font-size: 0.82rem; color: var(--color-text-muted); }
+.card-badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .badge {
   display: inline-flex;
   align-items: center;
@@ -223,6 +224,7 @@ body {
 .badge-mediterranee { background: linear-gradient(135deg, var(--color-mediterranee), #0b7f99); }
 .badge-atlantique { background: linear-gradient(135deg, var(--color-atlantique), #223f78); }
 .badge-aucun { background: linear-gradient(135deg, var(--color-aucun), #56643f); }
+.badge-distance { background: linear-gradient(135deg, #f4b942, #e0982a); }
 .rank-badge {
   position: relative;
   z-index: 2;

@@ -56,6 +56,7 @@ mes-campings/
   "adresse": "123 route de la Plage, 34000 Montpellier",
   "telephone": "+33 4 67 00 00 00",
   "littoral": "mediterranee",
+  "distancePlage": "300 m",
   "emplacement": "Emplacement 42, ombragé, proche piscine",
   "dateVisite": "2025-08-10",
   "dateFin": "2025-08-24",
@@ -72,6 +73,8 @@ mes-campings/
 `rang` : entier (1 = préféré) ou `null` si non classé.
 `dateVisite` / `dateFin` : dates d'arrivée et de départ. La durée du séjour (semaines/jours) est
 calculée et affichée automatiquement, pas besoin de la saisir.
+`distancePlage` : distance jusqu'à la plage (texte libre, ex. "300 m" ou "5 min à pied"), affichée
+directement sur la fiche sous forme de badge 🏖️.
 
 ## Déploiement sur GitHub Pages
 

@@ -116,7 +116,10 @@ function render() {
       <div class="card-body">
         <h3>${escapeHtml(c.nom)}</h3>
         <div class="card-meta">${dateRangeLabel(c)}</div>
-        <span class="badge badge-${c.littoral || "aucun"}">${LITTORAL_LABELS[c.littoral || "aucun"]}</span>
+        <div class="card-badges">
+          <span class="badge badge-${c.littoral || "aucun"}">${LITTORAL_LABELS[c.littoral || "aucun"]}</span>
+          ${c.distancePlage ? `<span class="badge badge-distance">🏖️ ${escapeHtml(c.distancePlage)}</span>` : ""}
+        </div>
       </div>
     `;
     card.addEventListener("click", () => openDetail(c.id));
@@ -191,7 +194,10 @@ function openDetail(id) {
   body.innerHTML = `
     <div class="detail-header">
       <h2>${escapeHtml(c.nom)}</h2>
-      <span class="badge badge-${c.littoral || "aucun"}">${LITTORAL_LABELS[c.littoral || "aucun"]}</span>
+      <div class="card-badges">
+        <span class="badge badge-${c.littoral || "aucun"}">${LITTORAL_LABELS[c.littoral || "aucun"]}</span>
+        ${c.distancePlage ? `<span class="badge badge-distance">🏖️ ${escapeHtml(c.distancePlage)} de la plage</span>` : ""}
+      </div>
     </div>
     ${c.adresse ? `<p>📍 ${escapeHtml(c.adresse)} ${mapsLink ? `— <a href="${mapsLink}" target="_blank" rel="noopener">voir sur la carte</a>` : ""}</p>` : ""}
     ${c.telephone ? `<p>📞 <a href="tel:${c.telephone}">${escapeHtml(c.telephone)}</a></p>` : ""}
@@ -232,6 +238,7 @@ function openForm(id) {
     $("#f-adresse").value = c.adresse || "";
     $("#f-telephone").value = c.telephone || "";
     $("#f-littoral").value = c.littoral || "aucun";
+    $("#f-distance-plage").value = c.distancePlage || "";
     $("#f-emplacement").value = c.emplacement || "";
     $("#f-date").value = c.dateVisite || "";
     $("#f-date-fin").value = c.dateFin || "";
@@ -338,6 +345,7 @@ async function handleFormSubmit(e) {
     adresse: $("#f-adresse").value.trim(),
     telephone: $("#f-telephone").value.trim(),
     littoral: $("#f-littoral").value,
+    distancePlage: $("#f-distance-plage").value.trim(),
     emplacement: $("#f-emplacement").value.trim(),
     dateVisite: $("#f-date").value,
     dateFin: $("#f-date-fin").value,
