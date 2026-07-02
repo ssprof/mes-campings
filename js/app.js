@@ -468,7 +468,12 @@ function exportJson() {
 }
 
 function resetLocal() {
-  if (!confirm("Effacer toutes les modifications faites uniquement dans ce navigateur (non exportées) ?")) return;
+  if (
+    !confirm(
+      "Attention : ceci efface définitivement toutes les modifications et tous les campings ajoutés uniquement dans ce navigateur (non exportés/poussés sur GitHub). Continuer ?"
+    )
+  )
+    return;
   localStorage.removeItem(STORAGE_KEY);
   localOverrides = {};
   deletedIds = [];

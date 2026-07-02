@@ -5,6 +5,20 @@ plan du camping, emplacement occupé, date de venue, avis internet, photos, et u
 préférence. Chaque camping est aussi identifié comme bord de **Méditerranée**, bord de l'**Atlantique**
 ou **pas au bord de l'eau**.
 
+## ⚠️ Comment ouvrir l'appli (important)
+
+Ne double-clique **pas** directement sur `index.html` : les navigateurs (Firefox, Chrome...)
+bloquent par sécurité le chargement du fichier `data/campings.json` quand la page est ouverte
+ainsi (protocole `file://`), et l'appli semblera vide ou figée sur d'anciennes données.
+
+**Double-clique plutôt sur [`lancer-appli.bat`](lancer-appli.bat)** : une fenêtre noire s'ouvre
+(le serveur local) et ton navigateur s'ouvre automatiquement sur l'application, avec les données
+à jour. Laisse la fenêtre noire ouverte tant que tu utilises l'appli ; ferme-la pour arrêter.
+(Nécessite Python, déjà installé sur ce PC.)
+
+Une fois le dépôt poussé sur GitHub avec GitHub Pages activé, tu pourras aussi simplement ouvrir
+l'URL `https://ssprof.github.io/mes-campings/` sans passer par ce script.
+
 ## Utilisation au quotidien
 
 ### 1. Ajouter un camping via Claude (recommandé)
