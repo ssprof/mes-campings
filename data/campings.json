@@ -33,5 +33,29 @@
       }
     ],
     "rang": null
+  },
+  {
+    "id": "camping-les-sablons-portiragnes",
+    "nom": "Camping Les Sablons",
+    "adresse": "Avenue des Mûriers, 34420 Portiragnes-Plage",
+    "telephone": "+33 4 67 90 90 55",
+    "littoral": "mediterranee",
+    "distancePlage": "Accès direct",
+    "distanceDomicile": "≈ 385 km",
+    "dureeTrajet": "≈ 4h50 (camping-car, temps voiture +1h)",
+    "emplacement": "",
+    "dateVisite": "",
+    "dateFin": "",
+    "plan": "",
+    "photos": [],
+    "avis": [
+      {
+        "source": "TripAdvisor",
+        "note": "≈ 4,1/5 (1733 avis)",
+        "commentaire": "Camping 5 étoiles animé en bord de mer avec accès direct à la plage, plusieurs piscines et un grand espace sportif. Personnel apprécié, bien adapté aux familles. Quelques bémols relevés : nuisances sonores possibles (route, animations proches), suppléments qui font grimper la note, emplacements parfois serrés.",
+        "lien": "https://www.tripadvisor.com/Hotel_Review-g940911-d670707-Reviews-Camping_Club_Les_Sablons-Portiragnes_Herault_Occitanie.html"
+      }
+    ],
+    "rang": null
   }
 ]
