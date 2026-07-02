@@ -9,8 +9,13 @@
     "emplacement": "",
     "dateVisite": "",
     "dateFin": "",
-    "plan": "",
-    "photos": [],
+    "plan": "photos/camping-le-sainte-marie/plan.png",
+    "photos": [
+      "photos/camping-le-sainte-marie/photo-1.jpeg",
+      "photos/camping-le-sainte-marie/photo-2.jpeg",
+      "photos/camping-le-sainte-marie/piscine-toboggan.jpeg",
+      "photos/camping-le-sainte-marie/piscine-vue-aerienne.jpeg"
+    ],
     "avis": [
       {
         "source": "TripAdvisor",
