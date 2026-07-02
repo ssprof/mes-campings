@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "id": "camping-le-sainte-marie",
+    "nom": "Camping Le Sainte Marie",
+    "adresse": "Rue des Clauses, 66470 Sainte-Marie-la-Mer",
+    "telephone": "04 68 80 48 10",
+    "littoral": "mediterranee",
+    "emplacement": "",
+    "dateVisite": "",
+    "plan": "",
+    "photos": [],
+    "avis": [
+      {
+        "source": "TripAdvisor",
+        "note": "4.2/5",
+        "commentaire": "Camping authentique et très ombragé par des pins centenaires, apprécié pour son côté familial, sa propreté et ses activités enfants (piscine, mini parc aquatique, trampolines). Quelques bémols relevés : douches limitées à certains horaires et animations qui s'arrêtent tôt pour les ados.",
+        "lien": "https://www.tripadvisor.fr/Hotel_Review-g657852-d1176015-Reviews-Camping_Le_Sainte_Marie-Sainte_Marie_la_Mer_Perpignan_Pyrenees_Orientales_Occita.html"
+      },
+      {
+        "source": "Campings.com",
+        "note": "8.2/10",
+        "commentaire": "Bonne moyenne des avis clients ; accueil chaleureux, mobil-homes spacieux et ombragés, équipements bien entretenus (piscines extérieures, bar, restaurant, snack).",
+        "lien": "https://www.campings.com/en-gb/campsite/camping-le-sainte-marie-76644"
+      }
+    ],
+    "rang": null
+  }
+]
