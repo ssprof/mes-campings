@@ -58,6 +58,7 @@ mes-campings/
   "littoral": "mediterranee",
   "emplacement": "Emplacement 42, ombragé, proche piscine",
   "dateVisite": "2025-08-10",
+  "dateFin": "2025-08-24",
   "plan": "",
   "photos": [],
   "avis": [
@@ -69,6 +70,8 @@ mes-campings/
 
 `littoral` accepte : `mediterranee`, `atlantique`, `aucun`.
 `rang` : entier (1 = préféré) ou `null` si non classé.
+`dateVisite` / `dateFin` : dates d'arrivée et de départ. La durée du séjour (semaines/jours) est
+calculée et affichée automatiquement, pas besoin de la saisir.
 
 ## Déploiement sur GitHub Pages
 

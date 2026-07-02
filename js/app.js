@@ -114,7 +114,7 @@ function render() {
       </div>
       <div class="card-body">
         <h3>${escapeHtml(c.nom)}</h3>
-        <div class="card-meta">${c.dateVisite ? "📅 " + c.dateVisite : ""}</div>
+        <div class="card-meta">${dateRangeLabel(c)}</div>
         <span class="badge badge-${c.littoral || "aucun"}">${LITTORAL_LABELS[c.littoral || "aucun"]}</span>
       </div>
     `;
@@ -127,6 +127,35 @@ function escapeHtml(str) {
   const div = document.createElement("div");
   div.textContent = str || "";
   return div.innerHTML;
+}
+
+function formatDateFr(iso) {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-");
+  if (!y || !m || !d) return iso;
+  return `${d}/${m}/${y}`;
+}
+
+function computeDuree(dateDebut, dateFin) {
+  if (!dateDebut || !dateFin) return "";
+  const d1 = new Date(dateDebut);
+  const d2 = new Date(dateFin);
+  const nuits = Math.round((d2 - d1) / 86400000);
+  if (isNaN(nuits) || nuits <= 0) return "";
+  const semaines = Math.floor(nuits / 7);
+  const jours = nuits % 7;
+  const partSemaines = semaines > 0 ? `${semaines} semaine${semaines > 1 ? "s" : ""}` : "";
+  const partJours = jours > 0 ? `${jours} jour${jours > 1 ? "s" : ""}` : "";
+  return [partSemaines, partJours].filter(Boolean).join(" et ");
+}
+
+function dateRangeLabel(c) {
+  if (!c.dateVisite) return "";
+  const duree = computeDuree(c.dateVisite, c.dateFin);
+  let label = `📅 ${formatDateFr(c.dateVisite)}`;
+  if (c.dateFin) label += ` → ${formatDateFr(c.dateFin)}`;
+  if (duree) label += ` (${duree})`;
+  return label;
 }
 
 // ---------- Vue détail ----------
@@ -162,7 +191,7 @@ function openDetail(id) {
     ${c.adresse ? `<p>📍 ${escapeHtml(c.adresse)} ${mapsLink ? `— <a href="${mapsLink}" target="_blank" rel="noopener">voir sur la carte</a>` : ""}</p>` : ""}
     ${c.telephone ? `<p>📞 <a href="tel:${c.telephone}">${escapeHtml(c.telephone)}</a></p>` : ""}
     ${c.emplacement ? `<p>⛺ Emplacement : ${escapeHtml(c.emplacement)}</p>` : ""}
-    ${c.dateVisite ? `<p>📅 Visité le ${c.dateVisite}</p>` : ""}
+    ${c.dateVisite ? `<p>${dateRangeLabel(c)}</p>` : ""}
     ${photosHtml ? `<div class="detail-section"><h4>Photos</h4><div class="detail-photos">${photosHtml}</div></div>` : ""}
     ${c.plan ? `<div class="detail-section detail-plan"><h4>Plan du camping</h4><img src="${c.plan}" alt="Plan"></div>` : ""}
     <div class="detail-section"><h4>Avis internet</h4>${avisHtml}</div>
@@ -188,6 +217,7 @@ function openForm(id) {
   $("#f-photos-preview").innerHTML = "";
   $("#f-avis-list").innerHTML = "";
   $("#btn-delete").hidden = true;
+  $("#f-duree").textContent = "";
 
   if (id) {
     const c = getAllCampings().find((x) => x.id === id);
@@ -199,6 +229,8 @@ function openForm(id) {
     $("#f-littoral").value = c.littoral || "aucun";
     $("#f-emplacement").value = c.emplacement || "";
     $("#f-date").value = c.dateVisite || "";
+    $("#f-date-fin").value = c.dateFin || "";
+    updateDureePreview();
     if (c.plan) {
       $("#f-plan-preview").src = c.plan;
       $("#f-plan-preview").dataset.value = c.plan;
@@ -212,6 +244,11 @@ function openForm(id) {
     $("#f-id").value = "";
   }
   openModal($("#modal-form"));
+}
+
+function updateDureePreview() {
+  const duree = computeDuree($("#f-date").value, $("#f-date-fin").value);
+  $("#f-duree").textContent = duree ? `Durée du séjour : ${duree}` : "";
 }
 
 function addPhotoPreview(dataUrl) {
@@ -298,6 +335,7 @@ async function handleFormSubmit(e) {
     littoral: $("#f-littoral").value,
     emplacement: $("#f-emplacement").value.trim(),
     dateVisite: $("#f-date").value,
+    dateFin: $("#f-date-fin").value,
     plan,
     photos,
     avis: collectAvisFromForm(),
@@ -473,6 +511,9 @@ function bindEvents() {
     $("#f-plan-preview").dataset.value = dataUrl;
     $("#f-plan-preview").hidden = false;
   });
+
+  $("#f-date").addEventListener("input", updateDureePreview);
+  $("#f-date-fin").addEventListener("input", updateDureePreview);
 
   $("#f-photos").addEventListener("change", async (e) => {
     for (const file of e.target.files) {
