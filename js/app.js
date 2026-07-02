@@ -111,6 +111,7 @@ function render() {
     card.innerHTML = `
       <div class="card-photo" style="${photo ? `background-image:url('${photo}')` : ""}">
         ${c.rang ? `<span class="rank-badge">${c.rang}</span>` : ""}
+        <button type="button" class="card-edit-btn" title="Modifier ce camping">✏️</button>
       </div>
       <div class="card-body">
         <h3>${escapeHtml(c.nom)}</h3>
@@ -119,6 +120,10 @@ function render() {
       </div>
     `;
     card.addEventListener("click", () => openDetail(c.id));
+    card.querySelector(".card-edit-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      openForm(c.id);
+    });
     grid.appendChild(card);
   });
 }
@@ -168,7 +173,7 @@ function openDetail(id) {
     .map(
       (a) => `
       <div class="avis-card">
-        <div><strong>${escapeHtml(a.source || "Avis")}</strong> ${a.note ? `<span class="avis-note">${a.note}/5</span>` : ""}</div>
+        <div><strong>${escapeHtml(a.source || "Avis")}</strong> ${a.note ? `<span class="avis-note">${escapeHtml(String(a.note))}</span>` : ""}</div>
         <div>${escapeHtml(a.commentaire || "")}</div>
         ${a.lien ? `<a href="${a.lien}" target="_blank" rel="noopener">Voir la source</a>` : ""}
       </div>`
