@@ -225,6 +225,7 @@ body {
 .badge-atlantique { background: linear-gradient(135deg, var(--color-atlantique), #223f78); }
 .badge-aucun { background: linear-gradient(135deg, var(--color-aucun), #56643f); }
 .badge-distance { background: linear-gradient(135deg, #f4b942, #e0982a); }
+.badge-trajet { background: linear-gradient(135deg, #8a6dbf, #5f4590); }
 .rank-badge {
   position: relative;
   z-index: 2;

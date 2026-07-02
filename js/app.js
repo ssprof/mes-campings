@@ -7,7 +7,6 @@ const LITTORAL_LABELS = {
 
 let baseData = [];      // contenu de data/campings.json tel que chargé
 let localOverrides = {}; // { [id]: campingObject } modifications locales (ajouts/édits/rang)
-let deletedIds = [];     // ids supprimés localement
 let state = { filter: "tous", sort: "rang", search: "" };
 let currentAvisCount = 0;
 
@@ -32,18 +31,13 @@ function loadLocalState() {
   try {
     const parsed = JSON.parse(raw);
     localOverrides = parsed.overrides || {};
-    deletedIds = parsed.deleted || [];
   } catch (e) {
     localOverrides = {};
-    deletedIds = [];
   }
 }
 
 function saveLocalState() {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify({ overrides: localOverrides, deleted: deletedIds })
-  );
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ overrides: localOverrides }));
 }
 
 function getAllCampings() {
@@ -53,7 +47,6 @@ function getAllCampings() {
     const base = map.get(o.id) || {};
     map.set(o.id, { ...base, ...o });
   });
-  deletedIds.forEach((id) => map.delete(id));
   return Array.from(map.values());
 }
 
@@ -122,6 +115,7 @@ function render() {
         <div class="card-badges">
           <span class="badge badge-${c.littoral || "aucun"}">${LITTORAL_LABELS[c.littoral || "aucun"]}</span>
           ${c.distancePlage ? `<span class="badge badge-distance">🏖️ ${escapeHtml(c.distancePlage)}</span>` : ""}
+          ${c.distanceDomicile || c.dureeTrajet ? `<span class="badge badge-trajet">🚐 ${escapeHtml([c.distanceDomicile, c.dureeTrajet].filter(Boolean).join(" · "))}</span>` : ""}
         </div>
       </div>
     `;
@@ -200,6 +194,7 @@ function openDetail(id) {
       <div class="card-badges">
         <span class="badge badge-${c.littoral || "aucun"}">${LITTORAL_LABELS[c.littoral || "aucun"]}</span>
         ${c.distancePlage ? `<span class="badge badge-distance">🏖️ ${escapeHtml(c.distancePlage)} de la plage</span>` : ""}
+        ${c.distanceDomicile || c.dureeTrajet ? `<span class="badge badge-trajet">🚐 ${escapeHtml([c.distanceDomicile, c.dureeTrajet].filter(Boolean).join(" · "))} depuis Lescar</span>` : ""}
       </div>
     </div>
     ${c.adresse ? `<p>📍 ${escapeHtml(c.adresse)} ${mapsLink ? `— <a href="${mapsLink}" target="_blank" rel="noopener">voir sur la carte</a>` : ""}</p>` : ""}
@@ -230,7 +225,6 @@ function openForm(id) {
   $("#f-plan-preview").removeAttribute("data-value");
   $("#f-photos-preview").innerHTML = "";
   $("#f-avis-list").innerHTML = "";
-  $("#btn-delete").hidden = true;
   $("#f-duree").textContent = "";
 
   if (id) {
@@ -242,6 +236,8 @@ function openForm(id) {
     $("#f-telephone").value = c.telephone || "";
     $("#f-littoral").value = c.littoral || "aucun";
     $("#f-distance-plage").value = c.distancePlage || "";
+    $("#f-distance-domicile").value = c.distanceDomicile || "";
+    $("#f-duree-trajet").value = c.dureeTrajet || "";
     $("#f-emplacement").value = c.emplacement || "";
     $("#f-date").value = c.dateVisite || "";
     $("#f-date-fin").value = c.dateFin || "";
@@ -253,7 +249,6 @@ function openForm(id) {
     }
     (c.photos || []).forEach((p) => addPhotoPreview(p));
     (c.avis || []).forEach((a) => addAvisRow(a));
-    $("#btn-delete").hidden = false;
   } else {
     $("#form-title").textContent = "Ajouter un camping";
     $("#f-id").value = "";
@@ -349,6 +344,8 @@ async function handleFormSubmit(e) {
     telephone: $("#f-telephone").value.trim(),
     littoral: $("#f-littoral").value,
     distancePlage: $("#f-distance-plage").value.trim(),
+    distanceDomicile: $("#f-distance-domicile").value.trim(),
+    dureeTrajet: $("#f-duree-trajet").value.trim(),
     emplacement: $("#f-emplacement").value.trim(),
     dateVisite: $("#f-date").value,
     dateFin: $("#f-date-fin").value,
@@ -359,17 +356,6 @@ async function handleFormSubmit(e) {
   };
 
   localOverrides[id] = camping;
-  saveLocalState();
-  closeModal($("#modal-form"));
-  render();
-}
-
-function handleDelete() {
-  const id = $("#f-id").value;
-  if (!id) return;
-  if (!confirm("Supprimer définitivement ce camping ?")) return;
-  delete localOverrides[id];
-  if (!deletedIds.includes(id)) deletedIds.push(id);
   saveLocalState();
   closeModal($("#modal-form"));
   render();
@@ -454,7 +440,7 @@ function persistRankingOrder(ul) {
   render();
 }
 
-// ---------- Export / reset ----------
+// ---------- Export ----------
 
 function exportJson() {
   const data = getAllCampings().sort((a, b) => (a.rang ?? Infinity) - (b.rang ?? Infinity));
@@ -465,19 +451,6 @@ function exportJson() {
   a.download = "campings.json";
   a.click();
   URL.revokeObjectURL(url);
-}
-
-function resetLocal() {
-  if (
-    !confirm(
-      "Attention : ceci efface définitivement toutes les modifications et tous les campings ajoutés uniquement dans ce navigateur (non exportés/poussés sur GitHub). Continuer ?"
-    )
-  )
-    return;
-  localStorage.removeItem(STORAGE_KEY);
-  localOverrides = {};
-  deletedIds = [];
-  render();
 }
 
 // ---------- Modales & events ----------
@@ -493,8 +466,6 @@ function bindEvents() {
   $("#btn-add").addEventListener("click", () => openForm(null));
   $("#btn-ranking").addEventListener("click", openRanking);
   $("#btn-export").addEventListener("click", exportJson);
-  $("#btn-reset").addEventListener("click", resetLocal);
-  $("#btn-delete").addEventListener("click", handleDelete);
   $("#btn-add-avis").addEventListener("click", () => addAvisRow());
   $("#camping-form").addEventListener("submit", handleFormSubmit);
 

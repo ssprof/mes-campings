@@ -71,6 +71,8 @@ mes-campings/
   "telephone": "+33 4 67 00 00 00",
   "littoral": "mediterranee",
   "distancePlage": "300 m",
+  "distanceDomicile": "≈ 410 km",
+  "dureeTrajet": "≈ 5h20 (camping-car, temps voiture +1h)",
   "emplacement": "Emplacement 42, ombragé, proche piscine",
   "dateVisite": "2025-08-10",
   "dateFin": "2025-08-24",
@@ -89,6 +91,9 @@ mes-campings/
 calculée et affichée automatiquement, pas besoin de la saisir.
 `distancePlage` : distance jusqu'à la plage (texte libre, ex. "300 m" ou "5 min à pied"), affichée
 directement sur la fiche sous forme de badge 🏖️.
+`distanceDomicile` / `dureeTrajet` : distance et temps de trajet depuis le domicile (3 impasse des
+Coudriers, 64230 Lescar), affichés en badge 🚐. Le temps de trajet inclut +1h par rapport au temps
+voiture classique, pour tenir compte de la conduite en camping-car.
 
 ## Déploiement sur GitHub Pages
 

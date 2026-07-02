@@ -92,6 +92,12 @@
       <label>Distance jusqu'à la plage
         <input type="text" id="f-distance-plage" placeholder="Ex: 300 m ou 5 min à pied">
       </label>
+      <label>Distance depuis la maison (Lescar)
+        <input type="text" id="f-distance-domicile" placeholder="Ex: 410 km">
+      </label>
+      <label>Temps de trajet en camping-car
+        <input type="text" id="f-duree-trajet" placeholder="Ex: 5h15 (temps voiture + 1h)">
+      </label>
       <label>Emplacement occupé
         <input type="text" id="f-emplacement" placeholder="Ex: Emplacement 42, ombragé, proche piscine">
       </label>
@@ -119,7 +125,6 @@
 
       <div class="form-actions">
         <button type="submit" class="btn btn-primary">Enregistrer</button>
-        <button type="button" class="btn btn-danger" id="btn-delete" hidden>Supprimer</button>
       </div>
     </form>
   </div>
@@ -137,7 +142,6 @@
 
 <footer class="app-footer">
   <button id="btn-export" class="btn btn-outline">⭳ Exporter data/campings.json</button>
-  <button id="btn-reset" class="btn btn-outline">Réinitialiser mes modifications locales</button>
 </footer>
 
 <script src="js/app.js"></script>
