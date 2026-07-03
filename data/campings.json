@@ -77,7 +77,11 @@
     "dateVisite": "",
     "dateFin": "",
     "plan": "",
-    "photos": [],
+    "photos": [
+      "photos/camping-paradis-stjean/entree-camping.jpg",
+      "photos/camping-paradis-stjean/piscine-couverte.jpg",
+      "photos/camping-paradis-stjean/portail-entree.jpg"
+    ],
     "avis": [
       {
         "source": "TripAdvisor",
