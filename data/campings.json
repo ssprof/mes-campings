@@ -46,8 +46,14 @@
     "emplacement": "",
     "dateVisite": "",
     "dateFin": "",
-    "plan": "",
-    "photos": [],
+    "plan": "photos/camping-les-sablons-portiragnes/plan.webp",
+    "photos": [
+      "photos/camping-les-sablons-portiragnes/piscines.jpg",
+      "photos/camping-les-sablons-portiragnes/piscine-adultes.jpg",
+      "photos/camping-les-sablons-portiragnes/piscine-enfant.jpg",
+      "photos/camping-les-sablons-portiragnes/animation.jpg",
+      "photos/camping-les-sablons-portiragnes/velo-canal-du-midi.jpg"
+    ],
     "avis": [
       {
         "source": "TripAdvisor",
