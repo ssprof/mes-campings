@@ -63,5 +63,35 @@
       }
     ],
     "rang": null
+  },
+  {
+    "id": "camping-paradis-la-ferme-erromardie",
+    "nom": "Camping Paradis La Ferme Erromardie",
+    "adresse": "40 Chemin d'Erromardie, 64500 Saint-Jean-de-Luz",
+    "telephone": "+33 5 59 26 34 26",
+    "littoral": "atlantique",
+    "distancePlage": "≈ 50 m (plage d'Erromardie)",
+    "distanceDomicile": "≈ 130 km",
+    "dureeTrajet": "≈ 2h20 (camping-car, temps voiture +1h)",
+    "emplacement": "",
+    "dateVisite": "",
+    "dateFin": "",
+    "plan": "",
+    "photos": [],
+    "avis": [
+      {
+        "source": "TripAdvisor",
+        "note": "4.1/5",
+        "commentaire": "Camping très bien situé, à quelques mètres de la plage d'Erromardie, personnel accueillant, équipements propres et bonnes activités. Quelques bémols relevés : emplacements parfois serrés, du bruit selon les secteurs, et un entretien inégal sur certaines locations.",
+        "lien": "https://www.tripadvisor.com/Hotel_Review-g187089-d4061520-Reviews-Camping_La_Ferme_Erromardie-Saint_Jean_de_Luz_Basque_Country_Pyrenees_Atlantiques_Nouv.html"
+      },
+      {
+        "source": "Campings.com",
+        "note": "8.6/10",
+        "commentaire": "Très bonne moyenne des avis clients, camping apprécié pour sa proximité immédiate avec la plage.",
+        "lien": "https://www.campings.com/en-gb/campsite/camping-paradis-la-ferme-erromardie-88391"
+      }
+    ],
+    "rang": null
   }
 ]
